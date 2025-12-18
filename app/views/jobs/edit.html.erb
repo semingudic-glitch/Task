@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="form-container">
+    <h1>Edit Job</h1>
+
+    <%= form_with(model: @job, local: true) do |f| %>
+      <% if @job.errors.any? %>
+        <div id="error_explanation">
+          <h2><%= pluralize(@job.errors.count, "error") %> prohibited this job from being saved:</h2>
+          <ul>
+            <% @job.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= f.label :title %>
+        <%= f.text_field :title, placeholder: "e.g., Senior Rails Developer" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :company %>
+        <%= f.text_field :company, placeholder: "e.g., Acme Corp" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :location %>
+        <%= f.text_field :location, placeholder: "e.g., San Francisco, CA" %>
+      </div>
+
+      <div class="checkbox-group">
+        <%= f.label :active, "Mark as Active" %>
+        <%= f.check_box :active %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "Update Job" %>
+        <%= link_to "Cancel", jobs_path %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="container">
+  <h1>Job Board</h1>
+
+  <%= link_to "+ New Job", new_job_path, class: "btn-primary" %>
+
+  <div class="stats">
+    Active jobs: <strong><%= Job.count_active_jobs %></strong>
+  </div>
+
+  <div class="filter-links">
+    <%= link_to "All", jobs_path %>
+    <%= link_to "Active", jobs_path(status: "active") %>
+    <%= link_to "Closed", jobs_path(status: "closed") %>
+  </div>
+
+  <% @jobs.each do |job| %>
+    <div class="job-card">
+      <div class="job-info">
+        <div class="job-title"><%= job.title %></div>
+        <div class="job-details">
+          <div class="job-detail-item">
+            <span class="job-detail-label">Company</span>
+            <span class="job-detail-value"><%= job.company %></span>
+          </div>
+          <div class="job-detail-item">
+            <span class="job-detail-label">Location</span>
+            <span class="job-detail-value"><%= job.location %></span>
+          </div>
+          <div class="job-detail-item">
+            <span class="job-detail-label">Status</span>
+            <span class="status-badge <%= job.active ? 'status-active' : 'status-closed' %>">
+              <%= job.active ? "Active" : "Closed" %>
+            </span>
+          </div>
+          <div class="job-detail-item">
+            <span class="job-detail-label">Posted</span>
+            <span class="job-detail-value"><%= job.created_at.strftime("%b %d, %Y") %></span>
+          </div>
+        </div>
+      </div>
+      <div class="job-actions">
+        <%= link_to "Edit", edit_job_path(job), class: "btn-edit" %>
+        <%= button_to "Delete", job_path(job), method: :delete, data: { confirm: "Are you sure?" }, class: "link-button" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+
